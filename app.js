@@ -90,9 +90,9 @@ async function renderPage(pageNumber) {
     });
 
     const availableWidth = Math.max(
-      200,
-      stage.clientWidth - 90
-    );
+  200,
+  pageWrap.clientWidth || (stage.clientWidth - 90)
+);
 
     const scale = Math.min(
       availableWidth / baseViewport.width,
