@@ -23,6 +23,7 @@ const stage = document.getElementById("stage");
 
 let pdf = null;
 let currentPage = 1;
+let zoomLevel = 1;
 let renderTask = null;
 let renderToken = 0;
 
@@ -94,10 +95,12 @@ async function renderPage(pageNumber) {
   pageWrap.clientWidth || (stage.clientWidth - 90)
 );
 
-    const scale = Math.min(
-      availableWidth / baseViewport.width,
-      1.5
-    );
+   const fitScale = Math.min(
+  availableWidth / baseViewport.width,
+  1.5
+);
+
+const scale = fitScale * zoomLevel;
 
     const viewport = page.getViewport({
       scale: scale
@@ -243,7 +246,31 @@ stage.addEventListener("touchend", (event) => {
 window.addEventListener("resize", () => {
   if (pdf) renderPage(currentPage);
 });
+// Zoom In
+document.getElementById("zoomIn")
+  .addEventListener("click", () => {
+    zoomLevel = Math.min(zoomLevel + 0.25, 3);
+    document.getElementById("zoomValue").textContent =
+      Math.round(zoomLevel * 100) + "%";
+    renderPage(currentPage);
+  });
 
+// Zoom Out
+document.getElementById("zoomOut")
+  .addEventListener("click", () => {
+    zoomLevel = Math.max(zoomLevel - 0.25, 1);
+    document.getElementById("zoomValue").textContent =
+      Math.round(zoomLevel * 100) + "%";
+    renderPage(currentPage);
+  });
+
+// Reset Zoom
+document.getElementById("zoomReset")
+  .addEventListener("click", () => {
+    zoomLevel = 1;
+    document.getElementById("zoomValue").textContent = "100%";
+    renderPage(currentPage);
+  });
 // Load newspaper PDF
 async function loadNewspaper() {
   try {
