@@ -227,25 +227,6 @@ function getTouchDistance(touches) {
   return Math.hypot(dx, dy);
 }
 
-stage.addEventListener("touchstart", (event) => {
-
-  if (event.touches.length === 2) {
-    isPinching = true;
-
-    pinchStartDistance = getTouchDistance(event.touches);
-    pinchStartZoom = zoomLevel;
-
-    touchStartX = null;
-    return;
-  }
-
-  if (event.touches.length === 1 && !isPinching) {
-    touchStartX = event.changedTouches[0].clientX;
-  }
-
-}, { passive: true });
-
-
 stage.addEventListener("touchmove", (event) => {
 
   if (event.touches.length === 2) {
