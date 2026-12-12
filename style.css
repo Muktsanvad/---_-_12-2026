@@ -461,4 +461,33 @@ footer {
   }
 
 }
+/* MOBILE: Hide grey strip and arrows by default */
+@media (max-width: 767px) {
+  .stage {
+    background: transparent !important;
+    padding: 4px 0 !important;
+    overflow: hidden;
+  }
+
+  .book {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .page-wrap {
+    width: 100%;
+    border-radius: 5px;
+  }
+
+  .nav-arrow {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .stage.show-arrows .nav-arrow {
+    opacity: 0.9;
+    pointer-events: auto;
+  }
+}
 
