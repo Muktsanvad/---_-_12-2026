@@ -25,41 +25,36 @@ body {
   min-height: 82px;
 }
 
-/* BRAND AND LOGO */
 .brand {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: flex-start !important;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   justify-content: center;
-  gap: 3px !important;
+  gap: 3px;
   text-decoration: none;
   min-width: 0;
 }
 
 .brand-mark {
-  display: none !important;
+  display: none;
 }
 
 .brand-logo {
-  display: block !important;
-  width: 180px !important;
-  height: 55px !important;
-  max-width: 180px !important;
-  object-fit: contain !important;
+  display: block;
+  width: 180px;
+  height: 55px;
+  max-width: 180px;
+  object-fit: contain;
   object-position: left center;
-  background: transparent;
-  padding: 0 !important;
-  border-radius: 0;
 }
 
 .brand-caption {
-  color: #ffffff !important;
+  color: white;
   font-size: 12px;
   font-weight: 600;
   line-height: 1.4;
 }
 
-/* HEADER BUTTONS */
 .top-actions {
   display: flex;
   gap: 8px;
@@ -89,7 +84,7 @@ body {
   border: 1px solid #778295;
 }
 
-/* MAIN AREA */
+/* MAIN */
 .wrap {
   max-width: 1080px;
   margin: auto;
@@ -153,7 +148,7 @@ body {
   font-weight: 700;
 }
 
-/* FLIPBOOK PAGE */
+/* PDF STAGE */
 .stage {
   position: relative;
   min-height: 350px;
@@ -164,31 +159,36 @@ body {
   justify-content: center;
   align-items: center;
   overflow: hidden;
+  min-width: 0;
 }
 
 .book {
-  width: min(100%, 720px);
+  width: 100%;
+  max-width: 720px;
+  min-width: 0;
   display: flex;
   justify-content: center;
-  perspective: 1200px;
 }
 
 .page-wrap {
   position: relative;
   width: 100%;
+  min-width: 0;
   min-height: 280px;
   background: white;
   box-shadow: 0 8px 25px #17203330;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  text-align: center;
 }
 
 .page-wrap canvas {
   display: block;
-  width: 100%;
-  height: auto;
+  max-width: none !important;
+  height: auto !important;
+  flex: none;
+  margin: 0 auto;
 }
 
 .loading,
@@ -198,6 +198,7 @@ body {
   color: #596579;
 }
 
+/* NAVIGATION */
 .nav-arrow {
   position: absolute;
   top: 50%;
@@ -213,8 +214,13 @@ body {
   z-index: 2;
 }
 
-.prev { left: 9px; }
-.next { right: 9px; }
+.prev {
+  left: 9px;
+}
+
+.next {
+  right: 9px;
+}
 
 /* CONTROLS */
 .controls {
@@ -262,7 +268,24 @@ body {
   font-size: 12px;
 }
 
-/* ABOUT AND FOOTER */
+/* ZOOM BUTTONS */
+.zoom-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  flex-wrap: wrap;
+}
+
+#zoomValue {
+  min-width: 50px;
+  text-align: center;
+  font-weight: 700;
+  color: #172033;
+}
+
+/* ABOUT */
 .about {
   display: flex;
   justify-content: space-between;
@@ -298,8 +321,19 @@ footer {
   padding: 15px;
 }
 
+/* DESKTOP ZOOM */
+@media (min-width: 768px) {
+  .page-wrap {
+    max-height: 85vh;
+  }
+
+  .page-wrap canvas {
+    max-width: none !important;
+  }
+}
+
 /* MOBILE */
-@media (max-width: 600px) {
+@media (max-width: 767px) {
   .topbar {
     padding: 9px 12px;
     min-height: 72px;
@@ -307,9 +341,8 @@ footer {
   }
 
   .brand-logo {
-    width: 125px !important;
-    height: 42px !important;
-    max-width: 125px !important;
+    width: 125px;
+    height: 42px;
   }
 
   .brand-caption {
@@ -344,6 +377,7 @@ footer {
 
   .page-wrap {
     min-height: 220px;
+    max-height: 75vh;
   }
 
   .nav-arrow {
@@ -365,159 +399,16 @@ footer {
     align-items: flex-start;
     flex-direction: column;
   }
-}
-/* FIX: Desktop PDF page clipping */
-
-.book {
-  width: 100% !important;
-  max-width: 720px;
-  min-width: 0;
-  margin: 0 auto;
-}
-
-.page-wrap {
-  width: 100% !important;
-  max-width: 100%;
-  min-width: 0;
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.page-wrap canvas {
-  display: block;
-  max-width: 100% !important;
-  height: auto !important;
-  object-fit: contain;
-}
-
-.stage {
-  width: 100%;
-  min-width: 0;
-}
-
-@media (min-width: 768px) {
-  .stage {
-    padding-left: 54px;
-    padding-right: 54px;
-  }
-
-  .book {
-    max-width: 720px;
-  }
-}
-
-@media (max-width: 767px) {
-  .book {
-    max-width: 100%;
-  }
-
-
-/* MUKT SANVAD - FINAL ZOOM FIX */
-
-.zoom-controls {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  padding: 12px;
-  flex-wrap: wrap;
-}
-
-#zoomValue {
-  min-width: 50px;
-  text-align: center;
-  font-weight: 700;
-  color: #172033;
-}
-
-/* Scrollable PDF area */
-.page-wrap {
-  display: block !important;
-  width: 100%;
-  max-width: 100%;
-  overflow: auto !important;
-  text-align: center;
-  -webkit-overflow-scrolling: touch;
-}
-
-/* Actual PDF canvas */
-.page-wrap canvas {
-  display: block !important;
-  max-width: none !important;
-  height: auto !important;
-  flex: none !important;
-  margin: 0 auto;
-}
-
-/* Desktop */
-@media (min-width: 768px) {
-  .page-wrap {
-    max-height: 85vh;
-  }
-}
-
-/* Mobile */
-@media (max-width: 767px) {
-  .page-wrap {
-    max-height: 75vh;
-  }
-
-  .page-wrap canvas {
-    margin-left: 0;
-    margin-right: 0;
-  }
-
-
-/* Custom Pinch Zoom Support */
-
-#stage {
-  touch-action: none !important;
-}
-
-#pageWrap {
-  overflow: auto !important;
-  touch-action: none !important;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain;
-}
-
-#pageCanvas {
-  max-width: none !important;
-  touch-action: none !important;
-  display: block;
-}
-
-@media (max-width: 767px) {
-  #stage {
-    touch-action: pan-y;
-  }
-
-  #pageWrap {
-    max-width: 100%;
-    overflow: auto !important;
-  }
-}
-  
-/* Better scrolling while reading zoomed newspaper */
-
-#pageWrap {
-  overflow: auto !important;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain;
-}
-
-#pageCanvas {
-  touch-action: pan-x pan-y;
-}
-
-#stage {
-  touch-action: pan-y;
-}
-
 
   .zoom-controls {
     gap: 7px;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 600px) {
+  .brand-logo {
+    width: 125px;
+    height: 42px;
   }
 }
