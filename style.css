@@ -413,6 +413,38 @@ footer {
     max-width: 100%;
   }
 
+.zoom-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  flex-wrap: wrap;
+}
+
+#zoomValue {
+  min-width: 48px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.page-wrap {
+  overflow: auto !important;
+}
+
+.page-wrap canvas {
+  flex-shrink: 0;
+  max-width: none !important;
+}
+
+@media (max-width: 600px) {
+  .zoom-controls {
+    gap: 7px;
+    padding: 10px 4px;
+  }
+}
+
   .page-wrap {
     max-width: 100%;
   }
