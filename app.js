@@ -108,26 +108,22 @@ async function renderPage(pageNumber) {
   3
 );
 
-    canvas.width = Math.floor(
-      viewport.width * dpr
-    );
+   canvas.width = Math.floor(
+  viewport.width * dpr
+);
 
-    canvas.height = Math.floor(
-      viewport.height * dpr
-    );
+canvas.height = Math.floor(
+  viewport.height * dpr
+);
 
-    canvas.style.width =
-      `${viewport.width}px`;
+canvas.style.width = `${viewport.width}px`;
+canvas.style.height = "auto";
 
-    canvas.style.height =
-      `${viewport.height}px`;
-
-    renderTask = page.render({
-      canvasContext: ctx,
-      viewport: viewport,
-      transform: [dpr, 0, 0, dpr, 0, 0]
-    });
-
+renderTask = page.render({
+  canvasContext: ctx,
+  viewport: viewport,
+  transform: [dpr, 0, 0, dpr, 0, 0]
+});
     await renderTask.promise;
 
     if (token !== renderToken) return;
