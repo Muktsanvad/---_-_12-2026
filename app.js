@@ -20,7 +20,17 @@ const errorBox = document.getElementById("error");
 
 const pageWrap = document.getElementById("pageWrap");
 const stage = document.getElementById("stage");
+let arrowHideTimer;
 
+function showNavigationArrows() {
+  stage.classList.add("show-arrows");
+
+  clearTimeout(arrowHideTimer);
+
+  arrowHideTimer = setTimeout(() => {
+    stage.classList.remove("show-arrows");
+  }, 2500);
+}
 let pdf = null;
 let currentPage = 1;
 let zoomLevel = 1;
@@ -233,7 +243,7 @@ function getTouchDistance(touches) {
 
 // Touch Start
 stage.addEventListener("touchstart", (event) => {
-
+showNavigationArrows();
   if (event.touches.length === 2) {
     isPinching = true;
 
