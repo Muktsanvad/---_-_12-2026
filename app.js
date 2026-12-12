@@ -213,9 +213,12 @@ document.getElementById("fullscreenBtn")
   });
 
 
+
 // Mobile Swipe and Pinch-to-Zoom
 
 let touchStartX = null;
+let touchStartY = null;
+
 let pinchStartDistance = 0;
 let pinchStartZoom = 1;
 let isPinching = false;
@@ -227,9 +230,32 @@ function getTouchDistance(touches) {
   return Math.hypot(dx, dy);
 }
 
-stage.addEventListener("touchmove", (event) => {
+// Touch Start
+stage.addEventListener("touchstart", (event) => {
 
   if (event.touches.length === 2) {
+    isPinching = true;
+
+    pinchStartDistance = getTouchDistance(event.touches);
+    pinchStartZoom = zoomLevel;
+
+    touchStartX = null;
+    touchStartY = null;
+    return;
+  }
+
+  if (event.touches.length === 1 && !isPinching) {
+    touchStartX = event.touches[0].clientX;
+    touchStartY = event.touches[0].clientY;
+  }
+
+}, { passive: true });
+
+
+// Touch Move: Pinch Zoom
+stage.addEventListener("touchmove", (event) => {
+
+  if (event.touches.length === 2 && isPinching) {
     event.preventDefault();
 
     const currentDistance = getTouchDistance(event.touches);
@@ -250,8 +276,10 @@ stage.addEventListener("touchmove", (event) => {
 }, { passive: false });
 
 
+// Touch End: Page Swipe
 stage.addEventListener("touchend", (event) => {
 
+  // Finish pinch gesture
   if (isPinching) {
     if (event.touches.length === 0) {
       isPinching = false;
@@ -263,19 +291,26 @@ stage.addEventListener("touchend", (event) => {
     return;
   }
 
-  // Zoomed page: do not change newspaper page
+  // Zoomed page: allow scrolling, don't change page
   if (zoomLevel > 1) {
     touchStartX = null;
+    touchStartY = null;
     return;
   }
 
-  if (touchStartX === null) return;
+  if (touchStartX === null || touchStartY === null) return;
 
-  const difference =
-    event.changedTouches[0].clientX - touchStartX;
+  const changedTouch = event.changedTouches[0];
 
-  if (Math.abs(difference) > 50) {
-    if (difference < 0) {
+  const differenceX = changedTouch.clientX - touchStartX;
+  const differenceY = changedTouch.clientY - touchStartY;
+
+  // Only horizontal swipe should change page
+  if (
+    Math.abs(differenceX) > 50 &&
+    Math.abs(differenceX) > Math.abs(differenceY) * 1.2
+  ) {
+    if (differenceX < 0) {
       nextPage();
     } else {
       previousPage();
@@ -283,36 +318,17 @@ stage.addEventListener("touchend", (event) => {
   }
 
   touchStartX = null;
+  touchStartY = null;
 
 }, { passive: true });
 
 
+// Touch Cancel
 stage.addEventListener("touchcancel", () => {
   isPinching = false;
   pinchStartDistance = 0;
   touchStartX = null;
-}, { passive: true });
-
-
-stage.addEventListener("touchstart", (event) => {
-  touchStartX = event.changedTouches[0].clientX;
-}, { passive: true });
-
-stage.addEventListener("touchend", (event) => {
-  if (touchStartX === null) return;
-
-  const difference =
-    event.changedTouches[0].clientX - touchStartX;
-
-  if (Math.abs(difference) > 50) {
-    if (difference < 0) {
-      nextPage();
-    } else {
-      previousPage();
-    }
-  }
-
-  touchStartX = null;
+  touchStartY = null;
 }, { passive: true });
 
 // Responsive rendering
