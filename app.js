@@ -260,7 +260,12 @@ stage.addEventListener("touchend", (event) => {
       renderPage(currentPage);
       updateZoomDisplay();
     }
+    return;
+  }
 
+  // Zoomed page: do not change newspaper page
+  if (zoomLevel > 1) {
+    touchStartX = null;
     return;
   }
 
@@ -280,6 +285,7 @@ stage.addEventListener("touchend", (event) => {
   touchStartX = null;
 
 }, { passive: true });
+
 
 stage.addEventListener("touchcancel", () => {
   isPinching = false;
