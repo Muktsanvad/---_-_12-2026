@@ -107,15 +107,11 @@ const scale = fitScale * zoomLevel;
     });
 
   const dpr = Math.min(
-  window.devicePixelRatio || 1,
-  3
+  Math.max(window.devicePixelRatio || 1, 1.5),
+  zoomLevel > 1 ? 2 : 1.5
 );
-
 canvas.width = Math.floor(viewport.width * dpr);
 canvas.height = Math.floor(viewport.height * dpr);
-
-canvas.style.width = `${viewport.width}px`;
-canvas.style.height = `${viewport.height}px`;
 
 canvas.style.width = `${viewport.width}px`;
 canvas.style.height = "auto";
@@ -245,8 +241,6 @@ window.addEventListener("resize", () => {
   if (pdf) renderPage(currentPage);
 });
 
-let zoomLevel = 1;
-
 function updateZoomDisplay() {
   document.getElementById("zoomValue").textContent =
     Math.round(zoomLevel * 100) + "%";
@@ -284,9 +278,11 @@ async function loadNewspaper() {
       "अखबार लोड हो रहा है…";
 
     const loadingTask = pdfjsLib.getDocument({
-      url: PDF_URL
-    });
-
+  url: PDF_URL,
+  rangeChunkSize: 65536,
+  disableStream: false,
+  disableAutoFetch: false
+});
     pdf = await loadingTask.promise;
 
     currentPage = 1;
