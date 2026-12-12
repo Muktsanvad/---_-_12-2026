@@ -80,6 +80,7 @@
   </main>
   <script type="module" src="app.js"></script>
   
+
 <script>
   window.showVisitorCount = function(data) {
     const display = document.getElementById("visitorCount");
@@ -88,19 +89,23 @@
       display.textContent =
         Number(data.pageViews).toLocaleString("en-IN");
     } else {
-      display.textContent = "अभी उपलब्ध नहीं";
+      display.textContent = "डेटा उपलब्ध नहीं";
     }
   };
 
   const counterScript = document.createElement("script");
+
   counterScript.src =
-    "https://script.google.com/macros/s/AKfycbz8nlCULDIST6yjlsGVJy2Har8V69QHxqOxIrjlxM3NK063ze4nJgFFYN3Lrr7EPlqE/exec?callback=showVisitorCount";
+    "https://script.google.com/macros/s/AKfycbxacKVJ1qI6txTpmM6Dt0mB1nDlKCpn6C4S4bu3wISaGgZso8IpZlEKMM2hkCI1ORpp/exec?callback=showVisitorCount";
+
   counterScript.onerror = function() {
     document.getElementById("visitorCount").textContent =
       "लोड नहीं हो सका";
   };
+
   document.body.appendChild(counterScript);
 </script>
+
 
 </body>
 </html>
