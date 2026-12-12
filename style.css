@@ -413,39 +413,63 @@ footer {
     max-width: 100%;
   }
 
+
+/* MUKT SANVAD - FINAL ZOOM FIX */
+
 .zoom-controls {
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
   gap: 10px;
   padding: 12px;
   flex-wrap: wrap;
 }
 
 #zoomValue {
-  min-width: 48px;
+  min-width: 50px;
   text-align: center;
   font-weight: 700;
-  font-size: 13px;
+  color: #172033;
 }
 
+/* Scrollable PDF area */
 .page-wrap {
+  display: block !important;
+  width: 100%;
+  max-width: 100%;
   overflow: auto !important;
+  text-align: center;
+  -webkit-overflow-scrolling: touch;
 }
 
+/* Actual PDF canvas */
 .page-wrap canvas {
-  flex-shrink: 0;
+  display: block !important;
   max-width: none !important;
+  height: auto !important;
+  flex: none !important;
+  margin: 0 auto;
 }
 
-@media (max-width: 600px) {
-  .zoom-controls {
-    gap: 7px;
-    padding: 10px 4px;
+/* Desktop */
+@media (min-width: 768px) {
+  .page-wrap {
+    max-height: 85vh;
   }
 }
 
+/* Mobile */
+@media (max-width: 767px) {
   .page-wrap {
-    max-width: 100%;
+    max-height: 75vh;
+  }
+
+  .page-wrap canvas {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .zoom-controls {
+    gap: 7px;
   }
 }
