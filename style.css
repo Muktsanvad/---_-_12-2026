@@ -469,21 +469,24 @@ footer {
     margin-right: 0;
   }
 
-/* PINCH TO ZOOM */
+
+/* Custom Pinch Zoom Support */
 
 #stage {
-  touch-action: pan-y;
+  touch-action: none !important;
 }
 
 #pageWrap {
   overflow: auto !important;
+  touch-action: none !important;
   -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
 }
 
 #pageCanvas {
-  display: block;
   max-width: none !important;
-  flex-shrink: 0;
+  touch-action: none !important;
+  display: block;
 }
 
 @media (max-width: 767px) {
