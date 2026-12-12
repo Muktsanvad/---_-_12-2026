@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="hi">
 <head>
@@ -5,133 +6,271 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#172033">
   <meta name="description" content="मुक्त संवाद — डिजिटल समाचार पत्र">
+
   <title>मुक्त संवाद | Mukt Sanvad</title>
-  
+
   <link rel="stylesheet" href="style.css">
 
-  <!-- Google Analytics - Mukt Sanvad -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-J83QGNMPXP"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-J83QGNMPXP');
+  <!-- GoatCounter Tracking -->
+  <script
+    data-goatcounter="https://muktsanvad.goatcounter.com/count"
+    async
+    src="https://gc.zgo.at/count.js">
   </script>
+
 </head>
 
-  
-<!-- Google Analytics - Mukt Sanvad -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-J83QGNMPXP"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-J83QGNMPXP');
-</script>
-
 <body>
+
   <header class="topbar">
-  
-<a class="brand" href="./" aria-label="मुक्त संवाद होम">
-  <img
-    class="brand-logo"
-    src="./mukt-sanvad-logo.jpg"
-    alt= "मुक्त संवाद"
-  >
-  <span class="brand-caption">
-    राष्ट्रीय हिंदी साप्ताहिक समाचार पत्र
-  </span>
-</a>
-    
-    <div class="top-actions"><a class="button light" href="./newspaper.pdf" download>ई-पेपर डाउनलोड</a><button id="fullscreenBtn" class="button outline" type="button">फुल स्क्रीन</button></div>
+
+    <a class="brand" href="./" aria-label="मुक्त संवाद होम">
+
+      <img
+        class="brand-logo"
+        src="./mukt-sanvad-logo.jpg"
+        alt="मुक्त संवाद"
+      >
+
+      <span class="brand-caption">
+        राष्ट्रीय हिंदी साप्ताहिक समाचार पत्र
+      </span>
+
+    </a>
+
+    <div class="top-actions">
+
+      <a class="button light" href="./newspaper.pdf" download>
+        ई-पेपर डाउनलोड
+      </a>
+
+      <button id="fullscreenBtn" class="button outline" type="button">
+        फुल स्क्रीन
+      </button>
+
+    </div>
+
   </header>
+
+
   <main class="wrap">
-    <section class="intro"><p class="eyebrow">MUKT SANVAD · DIGITAL EDITION</p><h1>मुक्त संवाद</h1><p class="subtitle">आपका अपना समाचार पत्र — अब डिजिटल पन्नों के साथ</p></section>
-    <section class="reader" aria-label="अखबार रीडर">
-      <div class="reader-head"><div><strong>12 दिसंबर 2026 का अंक</strong><span id="pageStatus">PDF लोड हो रही है…</span></div><a class="download-link" href="./newspaper.pdf" download>↓ ई-पेपर डाउनलोड करें</a></div>
-      <div class="stage" id="stage"><button id="prevBtn" class="nav-arrow prev" type="button" aria-label="पिछला पन्ना">‹</button><div class="book" id="book"><div class="page-wrap" id="pageWrap"><canvas id="pageCanvas" aria-label="अखबार का पन्ना"></canvas><div id="loading" class="loading">अखबार लोड हो रहा है…</div><div id="error" class="error" hidden><strong>PDF लोड नहीं हो सकी।</strong><p>कृपया इंटरनेट कनेक्शन जाँचें या PDF دوبارہ اپलोड करें।</p></div></div></div><button id="nextBtn" class="nav-arrow next" type="button" aria-label="अगला पन्ना">›</button></div>
-      <div class="controls"><button id="firstBtn" class="control" type="button">पहला</button><button id="prevSmall" class="control" type="button">← पिछला</button><label class="page-input">पेज <input id="pageInput" type="number" min="1" value="1" inputmode="numeric"><span id="totalPages">/ —</span></label><button id="nextSmall" class="control primary" type="button">अगला →</button><button id="lastBtn" class="control" type="button">आखिरी</button></div>
-      <div class="reader-foot"><span>मोबाइल पर स्वाइप करें या बटन दबाएँ</span><span id="zoomLabel">100%</span></div>
-<div class="zoom-controls">
-  <button id="zoomOut" class="control">−</button>
-  <span id="zoomValue">100%</span>
-  <button id="zoomIn" class="control">+</button>
-  <button id="zoomReset" class="control">Reset</button>
-</div>
+
+    <section class="intro">
+
+      <p class="eyebrow">MUKT SANVAD · DIGITAL EDITION</p>
+
+      <h1>मुक्त संवाद</h1>
+
+      <p class="subtitle">
+        आपका अपना समाचार पत्र — अब डिजिटल पन्नों के साथ
+      </p>
 
     </section>
-    <section class="about"><div><h2>मुक्त संवाद पढ़ें</h2><p>पन्ने पलटकर पढ़ें या ई-पेपर अपने डिवाइस में डाउनलोड करें।</p></div><a class="button dark" href="./newspaper.pdf" download>अखबार डाउनलोड करें</a></section>
-   
-<footer>
-  <strong>मुक्त संवाद</strong> · राष्ट्रीय हिंदी साप्ताहिक समाचार पत्र
 
-  
-<div class="visitor-counter">
-  <span>मुक्त संवाद — कुल Page Views</span>
-  <strong id="visitorCount">लोड हो रहा है...</strong>
-</div>
 
-  <p>© <span id="year"></span> Mukt Sanvad</p>
-</footer>
+    <section class="reader" aria-label="अखबार रीडर">
 
-<script src="https://counterapi.com/c.js" async></script>
+      <div class="reader-head">
+
+        <div>
+          <strong>12 दिसंबर 2026 का अंक</strong>
+          <span id="pageStatus">PDF लोड हो रही है…</span>
+        </div>
+
+        <a class="download-link" href="./newspaper.pdf" download>
+          ↓ ई-पेपर डाउनलोड करें
+        </a>
+
+      </div>
+
+
+      <div class="stage" id="stage">
+
+        <button
+          id="prevBtn"
+          class="nav-arrow prev"
+          type="button"
+          aria-label="पिछला पन्ना">
+          ‹
+        </button>
+
+        <div class="book" id="book">
+
+          <div class="page-wrap" id="pageWrap">
+
+            <canvas id="pageCanvas" aria-label="अखबार का पन्ना"></canvas>
+
+            <div id="loading" class="loading">
+              अखबार लोड हो रहा है…
+            </div>
+
+            <div id="error" class="error" hidden>
+
+              <strong>PDF लोड नहीं हो सकी।</strong>
+
+              <p>
+                कृपया इंटरनेट कनेक्शन जाँचें या PDF दोबारा अपलोड करें।
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <button
+          id="nextBtn"
+          class="nav-arrow next"
+          type="button"
+          aria-label="अगला पन्ना">
+          ›
+        </button>
+
+      </div>
+
+
+      <div class="controls">
+
+        <button id="firstBtn" class="control" type="button">
+          पहला
+        </button>
+
+        <button id="prevSmall" class="control" type="button">
+          ← पिछला
+        </button>
+
+        <label class="page-input">
+
+          पेज
+
+          <input
+            id="pageInput"
+            type="number"
+            min="1"
+            value="1"
+            inputmode="numeric"
+          >
+
+          <span id="totalPages">/ —</span>
+
+        </label>
+
+        <button id="nextSmall" class="control primary" type="button">
+          अगला →
+        </button>
+
+        <button id="lastBtn" class="control" type="button">
+          आखिरी
+        </button>
+
+      </div>
+
+
+      <div class="reader-foot">
+
+        <span>मोबाइल पर स्वाइप करें या बटन दबाएँ</span>
+
+        <span id="zoomLabel">100%</span>
+
+      </div>
+
+
+      <div class="zoom-controls">
+
+        <button id="zoomOut" class="control">−</button>
+
+        <span id="zoomValue">100%</span>
+
+        <button id="zoomIn" class="control">+</button>
+
+        <button id="zoomReset" class="control">Reset</button>
+
+      </div>
+
+    </section>
+
+
+    <section class="about">
+
+      <div>
+
+        <h2>मुक्त संवाद पढ़ें</h2>
+
+        <p>
+          पन्ने पलटकर पढ़ें या ई-पेपर अपने डिवाइस में डाउनलोड करें।
+        </p>
+
+      </div>
+
+      <a class="button dark" href="./newspaper.pdf" download>
+        अखबार डाउनलोड करें
+      </a>
+
+    </section>
+
+
+    <footer>
+
+      <strong>मुक्त संवाद</strong>
+      · राष्ट्रीय हिंदी साप्ताहिक समाचार पत्र
+
+
+      <!-- GoatCounter Visitor Counter -->
+
+      <div class="visitor-counter">
+
+        <span>मुक्त संवाद — कुल Page Views</span>
+
+        <div id="visitorCount">
+          लोड हो रहा है...
+        </div>
+
+      </div>
+
+
+      <p>
+        © <span id="year"></span> Mukt Sanvad
+      </p>
+
+    </footer>
 
   </main>
+
+
+  <!-- Existing Newspaper Reader -->
   <script type="module" src="app.js"></script>
-  
 
-<script>
-(function () {
-  const display = document.getElementById("visitorCount");
 
-  const baseUrl =
-    "https://script.google.com/macros/s/AKfycbxacKVJ1qI6txTpmM6Dt0mB1nDlKCpn6C4S4bu3wISaGgZso8IpZlEKMM2hkCI1ORpp/exec";
+  <!-- GoatCounter Total Page Views -->
+  <script>
 
-  let attempts = 0;
-  const maxAttempts = 3;
+    (function waitForGoatCounter() {
 
-  function loadCounter() {
-    attempts++;
+      if (
+        window.goatcounter &&
+        typeof window.goatcounter.visit_count === "function"
+      ) {
 
-    const callbackName = "visitorCallback" + attempts;
+        window.goatcounter.visit_count({
 
-    window[callbackName] = function(data) {
-      if (data && !data.error && data.pageViews !== undefined) {
-        display.textContent =
-          Number(data.pageViews).toLocaleString("en-IN");
+          path: "TOTAL",
+
+          append: "#visitorCount",
+
+          no_branding: true
+
+        });
+
       } else {
-        retry();
+
+        setTimeout(waitForGoatCounter, 500);
+
       }
 
-      delete window[callbackName];
-    };
+    })();
 
-    const script = document.createElement("script");
+  </script>
 
-    script.src = baseUrl +
-      "?callback=" + callbackName +
-      "&_=" + Date.now();
-
-    script.onerror = function() {
-      delete window[callbackName];
-      retry();
-    };
-
-    document.body.appendChild(script);
-  }
-
-  function retry() {
-    if (attempts < maxAttempts) {
-      setTimeout(loadCounter, 1500);
-    } else {
-      display.textContent = "डेटा उपलब्ध नहीं";
-    }
-  }
-
-  loadCounter();
-})();
-</script>
 
 </body>
 </html>
