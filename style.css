@@ -469,6 +469,34 @@ footer {
     margin-right: 0;
   }
 
+/* PINCH TO ZOOM */
+
+#stage {
+  touch-action: pan-y;
+}
+
+#pageWrap {
+  overflow: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+#pageCanvas {
+  display: block;
+  max-width: none !important;
+  flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+  #stage {
+    touch-action: pan-y;
+  }
+
+  #pageWrap {
+    max-width: 100%;
+    overflow: auto !important;
+  }
+}
+
   .zoom-controls {
     gap: 7px;
   }
