@@ -82,29 +82,56 @@
   
 
 <script>
-  window.showVisitorCount = function(data) {
-    const display = document.getElementById("visitorCount");
+(function () {
+  const display = document.getElementById("visitorCount");
 
-    if (data && !data.error && data.pageViews !== undefined) {
-      display.textContent =
-        Number(data.pageViews).toLocaleString("en-IN");
+  const baseUrl =
+    "https://script.google.com/macros/s/AKfycbxacKVJ1qI6txTpmM6Dt0mB1nDlKCpn6C4S4bu3wISaGgZso8IpZlEKMM2hkCI1ORpp/exec";
+
+  let attempts = 0;
+  const maxAttempts = 3;
+
+  function loadCounter() {
+    attempts++;
+
+    const callbackName = "visitorCallback" + attempts;
+
+    window[callbackName] = function(data) {
+      if (data && !data.error && data.pageViews !== undefined) {
+        display.textContent =
+          Number(data.pageViews).toLocaleString("en-IN");
+      } else {
+        retry();
+      }
+
+      delete window[callbackName];
+    };
+
+    const script = document.createElement("script");
+
+    script.src = baseUrl +
+      "?callback=" + callbackName +
+      "&_=" + Date.now();
+
+    script.onerror = function() {
+      delete window[callbackName];
+      retry();
+    };
+
+    document.body.appendChild(script);
+  }
+
+  function retry() {
+    if (attempts < maxAttempts) {
+      setTimeout(loadCounter, 1500);
     } else {
       display.textContent = "डेटा उपलब्ध नहीं";
     }
-  };
+  }
 
-  const counterScript = document.createElement("script");
-
-  counterScript.src =
-    "https://script.google.com/macros/s/AKfycbxacKVJ1qI6txTpmM6Dt0mB1nDlKCpn6C4S4bu3wISaGgZso8IpZlEKMM2hkCI1ORpp/exec?callback=showVisitorCount";
-  counterScript.onerror = function() {
-    document.getElementById("visitorCount").textContent =
-      "लोड नहीं हो सका";
-  };
-
-  document.body.appendChild(counterScript);
+  loadCounter();
+})();
 </script>
-
 
 </body>
 </html>
