@@ -496,6 +496,23 @@ footer {
     overflow: auto !important;
   }
 }
+  
+/* Better scrolling while reading zoomed newspaper */
+
+#pageWrap {
+  overflow: auto !important;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+#pageCanvas {
+  touch-action: pan-x pan-y;
+}
+
+#stage {
+  touch-action: pan-y;
+}
+
 
   .zoom-controls {
     gap: 7px;
