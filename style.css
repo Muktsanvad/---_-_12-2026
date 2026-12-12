@@ -211,7 +211,7 @@ body {
   color: white;
   font-size: 30px;
   cursor: pointer;
-  z-index: 2;
+  z-index: 20;
 }
 
 .prev {
@@ -321,7 +321,7 @@ footer {
   padding: 15px;
 }
 
-/* DESKTOP ZOOM */
+/* DESKTOP */
 @media (min-width: 768px) {
   .page-wrap {
     max-height: 85vh;
@@ -359,11 +359,12 @@ footer {
   }
 
   .wrap {
-    padding: 20px 10px;
+    padding: 20px 4px;
   }
 
   .reader {
-    padding: 10px;
+    padding: 5px;
+    border-radius: 8px;
   }
 
   .reader-head {
@@ -371,19 +372,50 @@ footer {
   }
 
   .stage {
-    min-height: 260px;
-    padding: 12px 40px;
+    width: 100%;
+    min-height: 350px;
+    padding: 4px 0;
+    border-radius: 6px;
+    background: transparent !important;
+    overflow: hidden;
+  }
+
+  .book {
+    width: 100%;
+    max-width: 100%;
   }
 
   .page-wrap {
-    min-height: 220px;
-    max-height: 75vh;
+    width: 100%;
+    max-width: 100%;
+    min-height: 300px;
+    max-height: 85vh;
+    overflow: auto !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    border-radius: 5px;
+  }
+
+  .page-wrap canvas {
+    max-width: none !important;
+    height: auto !important;
   }
 
   .nav-arrow {
-    width: 30px;
-    height: 40px;
+    width: 25px;
+    height: 36px;
     font-size: 25px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+
+  /* Touch के बाद arrows दिखाई देंगे */
+  .stage.show-arrows .nav-arrow {
+    opacity: 0.9;
+    visibility: visible;
+    pointer-events: auto;
   }
 
   .controls {
@@ -412,82 +444,3 @@ footer {
     height: 42px;
   }
 }
-
-/* MOBILE - Larger Newspaper Reading Window */
-
-@media (max-width: 767px) {
-
-  .wrap {
-    padding-left: 4px;
-    padding-right: 4px;
-  }
-
-  .reader {
-    padding: 5px;
-    border-radius: 8px;
-  }
-
-  .stage {
-    width: 100%;
-    padding: 4px;
-    min-height: 350px;
-    border-radius: 6px;
-  }
-
-  .book {
-    width: 100%;
-    max-width: 100%;
-  }
-
-  .page-wrap {
-    width: 100%;
-    max-width: 100%;
-    max-height: 85vh;
-    min-height: 300px;
-    overflow: auto !important;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior: contain;
-  }
-
-  .page-wrap canvas {
-    max-width: none !important;
-    height: auto !important;
-  }
-
-  .nav-arrow {
-    width: 25px;
-    height: 36px;
-    opacity: 0.85;
-  }
-
-}
-/* MOBILE: Hide grey strip and arrows by default */
-@media (max-width: 767px) {
-  .stage {
-    background: transparent !important;
-    padding: 4px 0 !important;
-    overflow: hidden;
-  }
-
-  .book {
-    width: 100%;
-    max-width: 100%;
-  }
-
-  .page-wrap {
-    width: 100%;
-    border-radius: 5px;
-  }
-
-  .nav-arrow {
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease;
-  }
-
-  .stage.show-arrows .nav-arrow {
-    opacity: 0.9;
-    pointer-events: auto;
-  }
-}
-
