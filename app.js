@@ -212,8 +212,100 @@ document.getElementById("fullscreenBtn")
     }
   });
 
-// Mobile swipe navigation
+
+// Mobile Swipe and Pinch-to-Zoom
+
 let touchStartX = null;
+let pinchStartDistance = 0;
+let pinchStartZoom = 1;
+let isPinching = false;
+
+function getTouchDistance(touches) {
+  const dx = touches[0].clientX - touches[1].clientX;
+  const dy = touches[0].clientY - touches[1].clientY;
+
+  return Math.hypot(dx, dy);
+}
+
+stage.addEventListener("touchstart", (event) => {
+
+  if (event.touches.length === 2) {
+    isPinching = true;
+
+    pinchStartDistance = getTouchDistance(event.touches);
+    pinchStartZoom = zoomLevel;
+
+    touchStartX = null;
+    return;
+  }
+
+  if (event.touches.length === 1 && !isPinching) {
+    touchStartX = event.changedTouches[0].clientX;
+  }
+
+}, { passive: true });
+
+
+stage.addEventListener("touchmove", (event) => {
+
+  if (event.touches.length === 2) {
+    event.preventDefault();
+
+    const currentDistance = getTouchDistance(event.touches);
+
+    if (pinchStartDistance > 0) {
+      const ratio = currentDistance / pinchStartDistance;
+
+      zoomLevel = Math.max(
+        1,
+        Math.min(3, pinchStartZoom * ratio)
+      );
+
+      document.getElementById("zoomValue").textContent =
+        Math.round(zoomLevel * 100) + "%";
+    }
+  }
+
+}, { passive: false });
+
+
+stage.addEventListener("touchend", (event) => {
+
+  if (isPinching) {
+    if (event.touches.length === 0) {
+      isPinching = false;
+      pinchStartDistance = 0;
+
+      renderPage(currentPage);
+      updateZoomDisplay();
+    }
+
+    return;
+  }
+
+  if (touchStartX === null) return;
+
+  const difference =
+    event.changedTouches[0].clientX - touchStartX;
+
+  if (Math.abs(difference) > 50) {
+    if (difference < 0) {
+      nextPage();
+    } else {
+      previousPage();
+    }
+  }
+
+  touchStartX = null;
+
+}, { passive: true });
+
+stage.addEventListener("touchcancel", () => {
+  isPinching = false;
+  pinchStartDistance = 0;
+  touchStartX = null;
+}, { passive: true });
+
 
 stage.addEventListener("touchstart", (event) => {
   touchStartX = event.changedTouches[0].clientX;
