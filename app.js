@@ -213,11 +213,13 @@ document.getElementById("fullscreenBtn")
   });
 
 
-
 // Mobile Swipe and Pinch-to-Zoom
 
 let touchStartX = null;
 let touchStartY = null;
+
+let lastTouchX = 0;
+let lastTouchY = 0;
 
 let pinchStartDistance = 0;
 let pinchStartZoom = 1;
@@ -226,7 +228,6 @@ let isPinching = false;
 function getTouchDistance(touches) {
   const dx = touches[0].clientX - touches[1].clientX;
   const dy = touches[0].clientY - touches[1].clientY;
-
   return Math.hypot(dx, dy);
 }
 
@@ -245,16 +246,22 @@ stage.addEventListener("touchstart", (event) => {
   }
 
   if (event.touches.length === 1 && !isPinching) {
-    touchStartX = event.touches[0].clientX;
-    touchStartY = event.touches[0].clientY;
+    const touch = event.touches[0];
+
+    touchStartX = touch.clientX;
+    touchStartY = touch.clientY;
+
+    lastTouchX = touch.clientX;
+    lastTouchY = touch.clientY;
   }
 
-}, { passive: true });
+}, { passive: false });
 
 
-// Touch Move: Pinch Zoom
+// Touch Move
 stage.addEventListener("touchmove", (event) => {
 
+  // Two finger pinch
   if (event.touches.length === 2 && isPinching) {
     event.preventDefault();
 
@@ -271,15 +278,33 @@ stage.addEventListener("touchmove", (event) => {
       document.getElementById("zoomValue").textContent =
         Math.round(zoomLevel * 100) + "%";
     }
+
+    return;
+  }
+
+  // One finger pan when zoomed
+  if (event.touches.length === 1 && zoomLevel > 1) {
+    event.preventDefault();
+
+    const touch = event.touches[0];
+
+    const dx = touch.clientX - lastTouchX;
+    const dy = touch.clientY - lastTouchY;
+
+    pageWrap.scrollLeft -= dx;
+    pageWrap.scrollTop -= dy;
+
+    lastTouchX = touch.clientX;
+    lastTouchY = touch.clientY;
+
   }
 
 }, { passive: false });
 
 
-// Touch End: Page Swipe
+// Touch End
 stage.addEventListener("touchend", (event) => {
 
-  // Finish pinch gesture
   if (isPinching) {
     if (event.touches.length === 0) {
       isPinching = false;
@@ -291,7 +316,7 @@ stage.addEventListener("touchend", (event) => {
     return;
   }
 
-  // Zoomed page: allow scrolling, don't change page
+  // No page swipe when zoomed
   if (zoomLevel > 1) {
     touchStartX = null;
     touchStartY = null;
@@ -300,17 +325,17 @@ stage.addEventListener("touchend", (event) => {
 
   if (touchStartX === null || touchStartY === null) return;
 
-  const changedTouch = event.changedTouches[0];
+  const touch = event.changedTouches[0];
 
-  const differenceX = changedTouch.clientX - touchStartX;
-  const differenceY = changedTouch.clientY - touchStartY;
+  const dx = touch.clientX - touchStartX;
+  const dy = touch.clientY - touchStartY;
 
-  // Only horizontal swipe should change page
+  // Horizontal swipe only
   if (
-    Math.abs(differenceX) > 50 &&
-    Math.abs(differenceX) > Math.abs(differenceY) * 1.2
+    Math.abs(dx) > 60 &&
+    Math.abs(dx) > Math.abs(dy) * 1.3
   ) {
-    if (differenceX < 0) {
+    if (dx < 0) {
       nextPage();
     } else {
       previousPage();
