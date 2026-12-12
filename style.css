@@ -385,6 +385,27 @@ footer {
     max-width: 100%;
   }
 
+.visitor-counter {
+  margin: 20px auto;
+  padding: 14px;
+  text-align: center;
+  border-top: 1px solid #ddd;
+}
+
+.visitor-counter span {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 8px;
+  color: #666;
+}
+
+.visitor-counter strong {
+  display: inline-block;
+  font-size: 26px;
+  color: #16a34a;
+  font-weight: 700;
+}
+
   .page-wrap {
     width: 100%;
     max-width: 100%;
