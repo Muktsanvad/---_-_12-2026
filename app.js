@@ -246,31 +246,36 @@ stage.addEventListener("touchend", (event) => {
 window.addEventListener("resize", () => {
   if (pdf) renderPage(currentPage);
 });
-// Zoom In
-document.getElementById("zoomIn")
-  .addEventListener("click", () => {
+
+let zoomLevel = 1;
+
+function updateZoomDisplay() {
+  document.getElementById("zoomValue").textContent =
+    Math.round(zoomLevel * 100) + "%";
+}
+
+document.getElementById("zoomIn").addEventListener("click", () => {
+  if (zoomLevel < 3) {
     zoomLevel = Math.min(zoomLevel + 0.25, 3);
-    document.getElementById("zoomValue").textContent =
-      Math.round(zoomLevel * 100) + "%";
+    updateZoomDisplay();
     renderPage(currentPage);
-  });
+  }
+});
 
-// Zoom Out
-document.getElementById("zoomOut")
-  .addEventListener("click", () => {
+document.getElementById("zoomOut").addEventListener("click", () => {
+  if (zoomLevel > 1) {
     zoomLevel = Math.max(zoomLevel - 0.25, 1);
-    document.getElementById("zoomValue").textContent =
-      Math.round(zoomLevel * 100) + "%";
+    updateZoomDisplay();
     renderPage(currentPage);
-  });
+  }
+});
 
-// Reset Zoom
-document.getElementById("zoomReset")
-  .addEventListener("click", () => {
-    zoomLevel = 1;
-    document.getElementById("zoomValue").textContent = "100%";
-    renderPage(currentPage);
-  });
+document.getElementById("zoomReset").addEventListener("click", () => {
+  zoomLevel = 1;
+  updateZoomDisplay();
+  renderPage(currentPage);
+});
+
 // Load newspaper PDF
 async function loadNewspaper() {
   try {
