@@ -242,34 +242,36 @@
 
 
   <!-- GoatCounter Total Page Views -->
-  <script>
 
-    (function waitForGoatCounter() {
+<!-- GoatCounter Total Page Views -->
+<script>
+(function waitForGoatCounter() {
 
-      if (
-        window.goatcounter &&
-        typeof window.goatcounter.visit_count === "function"
-      ) {
+  const display = document.getElementById("visitorCount");
 
-        window.goatcounter.visit_count({
+  if (!display) return;
 
-          path: "TOTAL",
+  if (
+    window.goatcounter &&
+    typeof window.goatcounter.visit_count === "function"
+  ) {
 
-          append: "#visitorCount",
+    display.textContent = "";
 
-          no_branding: true
+    window.goatcounter.visit_count({
+      path: "TOTAL",
+      append: "#visitorCount",
+      no_branding: true
+    });
 
-        });
+  } else {
 
-      } else {
+    setTimeout(waitForGoatCounter, 500);
 
-        setTimeout(waitForGoatCounter, 500);
+  }
 
-      }
-
-    })();
-
-  </script>
+})();
+</script>
 
 
 </body>
