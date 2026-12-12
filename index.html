@@ -66,10 +66,11 @@
 <footer>
   <strong>मुक्त संवाद</strong> · राष्ट्रीय हिंदी साप्ताहिक समाचार पत्र
 
-  <div class="visitor-counter">
-    <span>कुल पाठक विजिट</span>
-    <div class="counterapi" style="min-height:44px"></div>
-  </div>
+  
+<div class="visitor-counter">
+  <span>मुक्त संवाद — कुल Page Views</span>
+  <strong id="visitorCount">लोड हो रहा है...</strong>
+</div>
 
   <p>© <span id="year"></span> Mukt Sanvad</p>
 </footer>
@@ -78,5 +79,28 @@
 
   </main>
   <script type="module" src="app.js"></script>
+  
+<script>
+  window.showVisitorCount = function(data) {
+    const display = document.getElementById("visitorCount");
+
+    if (data && !data.error && data.pageViews !== undefined) {
+      display.textContent =
+        Number(data.pageViews).toLocaleString("en-IN");
+    } else {
+      display.textContent = "अभी उपलब्ध नहीं";
+    }
+  };
+
+  const counterScript = document.createElement("script");
+  counterScript.src =
+    "https://script.google.com/macros/s/AKfycbz8nlCULDIST6yjlsGVJy2Har8V69QHxqOxIrjlxM3NK063ze4nJgFFYN3Lrr7EPlqE/exec?callback=showVisitorCount";
+  counterScript.onerror = function() {
+    document.getElementById("visitorCount").textContent =
+      "लोड नहीं हो सका";
+  };
+  document.body.appendChild(counterScript);
+</script>
+
 </body>
 </html>
