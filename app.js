@@ -103,10 +103,10 @@ async function renderPage(pageNumber) {
       scale: scale
     });
 
-    const dpr = Math.min(
-      window.devicePixelRatio || 1,
-      2
-    );
+   const dpr = Math.min(
+  Math.max(window.devicePixelRatio || 1, 2),
+  3
+);
 
     canvas.width = Math.floor(
       viewport.width * dpr
