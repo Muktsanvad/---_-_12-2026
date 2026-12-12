@@ -444,3 +444,24 @@ footer {
     height: 42px;
   }
 }
+
+.visitor-counter {
+  margin: 18px auto;
+  padding: 12px;
+  text-align: center;
+  border-top: 1px solid #ddd;
+  max-width: 250px;
+}
+
+.visitor-counter span {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 8px;
+  color: #666;
+  font-weight: 600;
+}
+
+.visitor-counter .counterapi {
+  font-size: 22px;
+  font-weight: bold;
+}
